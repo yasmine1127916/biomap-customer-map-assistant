@@ -1,0 +1,37 @@
+original_name,city,latitude,longitude,source,notes
+GenScript Biotech,Nanjing,32.0603,118.7969,conference_list,English full variant
+金斯瑞生物科技,Nanjing,32.0603,118.7969,crm_export,Chinese full variant
+南京金斯瑞,Nanjing,32.0603,118.7969,manual_notes,Chinese city variant
+Nanjing Genscript,Nanjing,32.0603,118.7969,partner_sheet,English city variant
+GenScript USA Inc.,Piscataway,40.5549,-74.4643,conference_list,US branch with suffix
+Genscript Biotech Corp,Nanjing,32.0603,118.7969,web_form,Company suffix variant
+Thermo Fisher,Shanghai,31.2304,121.4737,crm_export,Standard English
+Thermofisher Scientific,Shanghai,31.2304,121.4737,manual_notes,Missing space variant
+Thermo Fisher Scientific Inc.,Waltham,42.3765,-71.2356,partner_sheet,Full legal variant
+赛默飞,Shanghai,31.2304,121.4737,public_list,Chinese brand name
+赛默飞世尔科技,Shanghai,31.2304,121.4737,conference_list,Long Chinese variant
+WuXi AppTec,Shanghai,31.2304,121.4737,crm_export,Standard English
+药明康德,Shanghai,31.2304,121.4737,conference_list,Chinese standard name
+Wuxi App Tec Co Ltd,Shanghai,31.2304,121.4737,manual_notes,Spaced English variant
+WuXi AppTec Co.,Shanghai,31.2304,121.4737,partner_sheet,Company suffix variant
+Nanjing University,Nanjing,32.0603,118.7969,public_list,Standard university name
+南京大学,Nanjing,32.0603,118.7969,conference_list,Chinese university name
+NJU,Nanjing,32.0603,118.7969,manual_notes,Abbreviation
+Nanjing Univ.,Nanjing,32.0603,118.7969,web_form,Abbreviated English
+Fudan University,Shanghai,31.2304,121.4737,public_list,Standard university name
+复旦大学,Shanghai,31.2304,121.4737,conference_list,Chinese university name
+Fudan Univ.,Shanghai,31.2304,121.4737,manual_notes,Abbreviated English
+Fudan,Shanghai,31.2304,121.4737,web_form,Short name
+BGI Genomics,Shenzhen,22.5431,114.0579,conference_list,Standard English
+华大基因,Shenzhen,22.5431,114.0579,crm_export,Chinese standard name
+BGI Shenzhen,Shenzhen,22.5431,114.0579,manual_notes,Location variant
+BGI,Shenzhen,22.5431,114.0579,partner_sheet,Short abbreviation
+Illumina,San Diego,32.7157,-117.1611,conference_list,Standard English
+Illumina Inc.,San Diego,32.7157,-117.1611,crm_export,Legal suffix
+Illumina China,Shanghai,31.2304,121.4737,manual_notes,Regional variant
+Roche Diagnostics,Basel,47.5596,7.5886,public_list,Out-of-dictionary test item
+罗氏诊断,Shanghai,31.2304,121.4737,conference_list,Chinese out-of-dictionary item
+Novartis,Basel,47.5596,7.5886,partner_sheet,Out-of-dictionary pharma
+诺华制药,Shanghai,31.2304,121.4737,manual_notes,Chinese out-of-dictionary pharma
+BeiGene,Beijing,39.9042,116.4074,crm_export,Out-of-dictionary biotech
+百济神州,Beijing,39.9042,116.4074,conference_list,Chinese out-of-dictionary biotech

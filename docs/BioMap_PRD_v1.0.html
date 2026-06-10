@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>BioMap PRD v1.0</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    body {
+      font-family: "Noto Sans SC", "Microsoft YaHei", "SimSun", Arial, sans-serif;
+      color: #17202a;
+      line-height: 1.55;
+      font-size: 12px;
+    }
+    h1 { font-size: 26px; margin: 0 0 12px; color: #0f5132; }
+    h2 { font-size: 18px; margin-top: 24px; color: #14532d; border-bottom: 1px solid #b7d7c2; padding-bottom: 4px; }
+    h3 { font-size: 14px; margin-top: 16px; color: #1f4f3a; }
+    p { margin: 7px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; table-layout: fixed; }
+    th, td { border: 1px solid #cbd5d1; padding: 7px; vertical-align: top; word-break: break-word; }
+    th { background: #e9f5ee; color: #133b2a; }
+    code { font-family: Consolas, monospace; background: #edf2f7; padding: 1px 4px; border-radius: 3px; }
+    .meta { color: #52615b; margin-bottom: 18px; }
+    .section { break-inside: avoid; }
+    ul { padding-left: 20px; }
+    .flow { border: 1px solid #cbd5d1; padding: 12px; background: #f8faf9; }
+  </style>
+</head>
+<body>
+  <h1>产品需求文档（PRD）</h1>
+  <h2>产品名称：BioMap - 智能客户地图制作助手（清洗大师版）</h2>
+  <p class="meta"><b>版本：</b>MVP 1.0<br><b>更新日期：</b>2026-06-10<br><b>产品经理：</b>[你的名字]</p>
+
+  <h2>1. 产品背景与目标</h2>
+  <h3>1.1 背景</h3>
+  <p>生物医药公司的市场分析实习生经常需要制作“客户地图”：从公开信息、公司数据库、会议名单等渠道整理潜在客户清单，并最终输出可视化地图。其中最耗时且容易出错的环节是客户名称的清洗与去重，例如同一机构可能同时出现“金斯瑞生物”“GenScript”“南京金斯瑞”等多种写法。现有工具缺乏针对生物医药行业名称变体的智能匹配能力。</p>
+  <h3>1.2 目标</h3>
+  <p>打造一款专为生物医药实习生设计的轻量级 Web 应用，能够在 4 周内开发出 MVP，核心解决“客户名智能清洗与去重”痛点，并作为求职金斯瑞等公司的作品集项目。</p>
+  <h3>1.3 成功指标（KPI）</h3>
+  <ul>
+    <li>建议标准名称准确率不低于 85%。</li>
+    <li>完成清洗与人工校对的总时间不超过 5 分钟。</li>
+    <li>演示视频展示上传、清洗、校对、导出、生成基础地图的完整流程。</li>
+  </ul>
+
+  <h2>2. 用户角色</h2>
+  <table>
+    <tr><th>角色</th><th>描述</th><th>核心诉求</th></tr>
+    <tr><td>市场分析实习生</td><td>刚入职或即将入职的生物医药公司实习生，需要快速输出客户地图。</td><td>节省手工清洗时间、降低出错率、提升报告专业性。</td></tr>
+    <tr><td>销售/BD 人员</td><td>接收地图的销售同事。</td><td>得到清晰、无重复的客户名单，避免重复联系。</td></tr>
+    <tr><td>业务负责人/面试官</td><td>评估实习生能力的招聘方。</td><td>看到产品思维、技术实现能力和对业务痛点的理解。</td></tr>
+  </table>
+
+  <h2>3. 核心需求</h2>
+  <table>
+    <tr><th>优先级</th><th>需求</th><th>说明</th></tr>
+    <tr><td>Must have</td><td>智能清洗去重</td><td>自动将相似机构名称归并，给出相似度分数。</td></tr>
+    <tr><td>Must have</td><td>人工校对界面</td><td>允许用户确认或修改可疑匹配项。</td></tr>
+    <tr><td>Must have</td><td>导出清洗后数据</td><td>输出 CSV/Excel，包含原名称、标准名称、相似度等字段。</td></tr>
+    <tr><td>Should have</td><td>基础可视化地图</td><td>用 folium 生成静态 HTML 地图，展示客户地理分布。</td></tr>
+    <tr><td>Could have</td><td>自动打分/分级建议</td><td>基于内置规则为机构评分。</td></tr>
+    <tr><td>Won't have (v1)</td><td>实时爬取网页/PDF</td><td>v1 由用户提供输入文件，未来版本再加入。</td></tr>
+  </table>
+
+  <h2>4. 功能需求</h2>
+  <h3>4.1 文件上传模块</h3>
+  <ul><li>支持 <code>.csv</code>、<code>.xlsx</code> 格式。</li><li>文件需包含原始机构名称列，列名可配置。</li><li>大小限制不超过 10MB，行数不超过 5000。</li></ul>
+  <h3>4.2 智能清洗引擎</h3>
+  <ul><li>使用 <code>thefuzz</code> 的 <code>process.extractOne</code> 算法。</li><li>相似度阈值默认 85，用户可调。</li><li>预处理包括转小写、移除标点和常见公司后缀、保留中英文、支持同义词替换。</li></ul>
+  <h3>4.3 人工校对界面</h3>
+  <p>使用 Streamlit 展示原始名称、建议标准名称、相似度分数和处理方式。用户可以接受建议、选择标准名或手动输入新名称。</p>
+  <h3>4.4 数据导出</h3>
+  <p>导出 CSV 或 Excel，字段包括 <code>original_name</code>、<code>cleaned_name</code>、<code>similarity_score</code>、<code>was_manual_corrected</code>。</p>
+  <h3>4.5 辅助地图可视化</h3>
+  <p>使用 folium 生成交互式 HTML 地图。输入数据需包含经纬度列；每个机构显示机构名和清洗后标准名。</p>
+
+  <h2>5. 非功能需求</h2>
+  <table>
+    <tr><th>需求</th><th>描述</th></tr>
+    <tr><td>性能</td><td>清洗 1000 条数据响应时间不超过 3 秒。</td></tr>
+    <tr><td>可用性</td><td>界面清晰，无需阅读文档即可完成上传到导出。</td></tr>
+    <tr><td>可移植性</td><td>纯 Python 实现，依赖库均可通过 pip 安装，支持 Windows/Mac。</td></tr>
+    <tr><td>代码可读性</td><td>提供 README，说明如何运行、依赖、演示数据。</td></tr>
+  </table>
+
+  <h2>6. 技术栈</h2>
+  <table>
+    <tr><th>层级</th><th>技术</th></tr>
+    <tr><td>前端/UI</td><td>Streamlit</td></tr>
+    <tr><td>后端逻辑</td><td>Python 3.9+</td></tr>
+    <tr><td>清洗算法</td><td>pandas, thefuzz</td></tr>
+    <tr><td>地图生成</td><td>folium</td></tr>
+    <tr><td>文件处理</td><td>openpyxl, csv</td></tr>
+    <tr><td>版本控制</td><td>Git + GitHub</td></tr>
+  </table>
+
+  <h2>7. MVP 范围</h2>
+  <p><b>第 1 周：</b>实现文件上传、读取、清洗函数和基础布局。</p>
+  <p><b>第 2 周：</b>完成校对交互、导出功能和阈值滑动条。</p>
+  <p><b>第 3 周：</b>集成 folium 地图生成，增加异常提示。</p>
+  <p><b>第 4 周：</b>编写文档、准备示例数据、录制演示视频。</p>
+
+  <h2>8. 交互流程</h2>
+  <p class="flow">上传 CSV/Excel → 点击开始清洗 → 智能匹配并标记可疑项 → 展示校对表格 → 用户校对可疑项 → 导出清洗后数据 → 可选生成地图 → 下载 HTML 地图</p>
+
+  <h2>9. 数据模型</h2>
+  <table>
+    <tr><th>original_name</th><th>cleaned_name</th><th>similarity_score</th><th>was_manual_corrected</th></tr>
+    <tr><td>GenScript Biotech</td><td>GenScript</td><td>100</td><td>False</td></tr>
+    <tr><td>金斯瑞生物科技</td><td>GenScript</td><td>92</td><td>False</td></tr>
+    <tr><td>Nanjing Genscript</td><td>GenScript</td><td>88</td><td>False</td></tr>
+    <tr><td>赛默飞</td><td>Thermo Fisher</td><td>90</td><td>True</td></tr>
+  </table>
+
+  <h2>10. 验收标准</h2>
+  <ul>
+    <li>示例文件上传后，能正确将“金斯瑞”类变体归并为同一标准名。</li>
+    <li>相似度低于阈值的行被标记，并提供校对控件。</li>
+    <li>用户可修改标准名并导出，导出的数据包含所有必填字段。</li>
+    <li>地图能正常生成，至少对包含经纬度的示例数据可用。</li>
+    <li>代码在全新环境中按 README 步骤可运行。</li>
+  </ul>
+
+  <h2>11. 未来版本规划</h2>
+  <ul>
+    <li>自动爬取模块：从 PDF/网页提取机构名，并加入人工复核界面。</li>
+    <li>智能评分系统：接入 PubMed API 或 Scopus 获取论文和引用数据。</li>
+    <li>CRM 集成：一键同步到 Salesforce、纷享销客等系统。</li>
+    <li>团队协作：允许多人共同校对同一份客户地图。</li>
+    <li>模板市场：提供预制客户地图模板。</li>
+  </ul>
+
+  <h2>12. 附录</h2>
+  <p>项目代码仓库、演示视频和作品集链接待补充。</p>
+</body>
+</html>
